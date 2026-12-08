@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100c">
+  <meta name="description" content="Escolha o launcher do Brazuca City RP para PC ou Android.">
+  <title>Downloads — Brazuca City RP</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --fundo: #07100c;
+      --verde: #8dff45;
+      --verde-claro: #c4ff91;
+      --texto: #f5f8f3;
+      --texto-suave: #a4b0a7;
+      --linha: rgba(215, 255, 218, .13);
+      --fonte-destaque: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    h2,
+    .marca,
+    .botao,
+    .voltar,
+    .cartao-opcao h3 {
+      font-family: var(--fonte-destaque);
+    }
+
+    .pagina-escolha {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      flex-direction: column;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .video-fundo,
+    .sobreposicao {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .video-fundo {
+      object-fit: cover;
+      opacity: .48;
+      filter: saturate(.8) brightness(.65);
+    }
+
+    .sobreposicao {
+      background:
+        linear-gradient(90deg, rgba(4, 10, 7, .88), rgba(4, 10, 7, .58)),
+        linear-gradient(0deg, var(--fundo), transparent 70%);
+    }
+
+    .cabecalho-site {
+      display: flex;
+      width: min(1060px, calc(100% - 64px));
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 auto;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      line-height: 1.15;
+    }
+
+    .simbolo-marca {
+      display: block;
+      width: 56px;
+      height: 56px;
+      flex: none;
+      overflow: hidden;
+      border: 1px solid rgba(141, 255, 69, .6);
+      border-radius: 12px;
+      background: rgba(141, 255, 69, .1);
+      box-shadow: inset 0 0 20px rgba(141, 255, 69, .08), 0 0 25px rgba(141, 255, 69, .09);
+    }
+
+    .imagem-marca { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    .marca small { display: block; margin-top: 4px; color: var(--texto-suave); font-size: 9px; font-weight: 600; letter-spacing: .24em; }
+
+    .voltar {
+      color: var(--verde-claro);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .acoes-cabecalho {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .voltar-discord {
+      padding: 9px 13px;
+      border: 1px solid rgba(141, 255, 69, .42);
+      border-radius: 8px;
+      color: var(--verde-claro);
+      font-family: var(--fonte-destaque);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .secao-escolha {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      padding: 42px 32px 48px;
+    }
+
+    .conteudo-secao { width: min(1060px, 100%); margin: 0 auto; }
+    .cabecalho-secao { max-width: 620px; margin: 0 auto 34px; text-align: center; }
+
+    .texto-superior {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 15px;
+      color: var(--verde-claro);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .texto-superior::before {
+      width: 28px;
+      height: 1px;
+      background: var(--verde);
+      content: "";
+      box-shadow: 0 0 10px var(--verde);
+    }
+
+    h2 { margin: 0; font-size: clamp(30px, 4vw, 45px); letter-spacing: -.02em; }
+
+    .cabecalho-secao > p:last-child {
+      margin: 13px 0 0;
+      color: var(--texto-suave);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .grade-opcoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+    .visual-dispositivo {
+      position: relative;
+      display: flex;
+      height: 188px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      margin: -4px 0 6px;
+      isolation: isolate;
+    }
+
+    .visual-dispositivo::before {
+      position: absolute;
+      z-index: -1;
+      width: 78%;
+      height: 90%;
+      border: 1px solid rgba(141, 255, 69, .12);
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(141, 255, 69, .09), transparent 70%);
+      content: "";
+    }
+
+    .tela-computador {
+      width: min(100%, 250px);
+      padding: 7px;
+      border: 2px solid #566257;
+      border-radius: 10px;
+      background: #101612;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, .42), 0 8px 22px rgba(141, 255, 69, .06);
+    }
+
+    .imagem-jogo-computador {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .suporte-computador {
+      width: 36px;
+      height: 20px;
+      background: linear-gradient(90deg, #303a31, #879187, #303a31);
+      clip-path: polygon(35% 0, 65% 0, 78% 100%, 22% 100%);
+    }
+
+    .base-computador {
+      width: 86px;
+      height: 7px;
+      margin-top: -1px;
+      border-radius: 5px;
+      background: linear-gradient(#879187, #303a31);
+    }
+
+    .moldura-celular {
+      position: relative;
+      width: 94px;
+      height: 178px;
+      padding: 6px;
+      border: 2px solid #647064;
+      border-radius: 20px;
+      background: #111612;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .48), 0 8px 20px rgba(141, 255, 69, .06);
+    }
+
+    .moldura-celular::before {
+      position: absolute;
+      z-index: 1;
+      top: 5px;
+      left: 50%;
+      width: 26px;
+      height: 4px;
+      border-radius: 4px;
+      background: #080b09;
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    .imagem-jogo-celular {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 13px;
+      object-fit: cover;
+    }
+
+    .cartao-opcao {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid var(--linha);
+      border-radius: 14px;
+      background-color: #0a120d;
+      background-image:
+        linear-gradient(145deg, rgba(7, 18, 11, .72), rgba(8, 15, 11, .8)),
+        url("assets/fundo-cartoes-launcher.png");
+      background-position: center;
+      background-size: cover;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .cartao-opcao:hover { transform: translateY(-3px); border-color: rgba(141, 255, 69, .44); }
+
+    .cartao-opcao h3 { margin: 22px 0 8px; font-size: 21px; letter-spacing: -.01em; }
+    .cartao-opcao p { min-height: 44px; margin: 0 0 28px; color: var(--texto-suave); font-size: 13px; line-height: 1.7; }
+    .cartao-opcao .botao { min-height: 46px; }
+    .requisitos { display: block; margin-top: 18px; color: #829087; font-size: 10px; }
+
+    .botao {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .botao:hover { transform: translateY(-2px); background: #a4ff6a; }
+    .botao svg { width: 17px; height: 17px; }
+    .botao-principal { background: var(--verde); color: #0a1608; box-shadow: 0 8px 32px rgba(141, 255, 69, .17); }
+
+    .rodape-site {
+      display: flex;
+      width: min(1060px, calc(100% - 64px));
+      justify-content: space-between;
+      gap: 20px;
+      margin: 0 auto;
+      padding: 20px 0 24px;
+      border-top: 1px solid var(--linha);
+      color: #849087;
+      font-size: 11px;
+    }
+
+    .marca-rodape { color: #cad3cb; font-weight: 750; letter-spacing: .1em; }
+
+    @media (max-width: 700px) {
+      .cabecalho-site, .rodape-site { width: calc(100% - 40px); }
+      .cabecalho-site { padding: 16px 0; }
+      .marca { font-size: 12px; }
+      .simbolo-marca { width: 48px; height: 48px; }
+      .voltar { font-size: 11px; }
+      .voltar-discord { display: none; }
+      .secao-escolha { padding: 42px 20px 48px; }
+      .cabecalho-secao { margin-bottom: 28px; }
+      .grade-opcoes { grid-template-columns: 1fr; }
+      .cartao-opcao { padding: 24px; }
+      .rodape-site { flex-direction: column; gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .video-fundo { display: none; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="pagina-escolha">
+    <video class="video-fundo" autoplay muted loop playsinline aria-hidden="true">
+      <source src="assets/brazuca-city-trailer.mp4" type="video/mp4">
+    </video>
+    <div class="sobreposicao" aria-hidden="true"></div>
+
+    <header class="cabecalho-site">
+      <a class="marca" href="index.html" aria-label="Brazuca City RP, início">
+        <span class="simbolo-marca" aria-hidden="true">
+          <img class="imagem-marca" src="assets/logo-brazuca-city.png" alt="">
+        </span>
+        <span>BRAZUCA CITY<small>ROLEPLAY</small></span>
+      </a>
+      <div class="acoes-cabecalho">
+        <a class="voltar" href="index.html">← Voltar para o início</a>
+        <a class="voltar-discord" href="https://discord.gg/BGeFRJbnGn" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      </div>
+    </header>
+
+    <section class="secao-escolha" aria-labelledby="titulo-opcoes">
+      <div class="conteudo-secao">
+        <div class="cabecalho-secao">
+          <p class="texto-superior">Entre para o Brazuca</p>
+          <h2 id="titulo-opcoes">Escolha como jogar</h2>
+          <p>Selecione seu dispositivo e prepare-se para viver a cidade.</p>
+        </div>
+
+        <div class="grade-opcoes">
+          <article class="cartao-opcao">
+            <div class="visual-dispositivo" aria-hidden="true">
+              <div class="tela-computador">
+                <img class="imagem-jogo-computador" src="assets/gameplay-pc.jpg" alt="">
+              </div>
+              <div class="suporte-computador"></div>
+              <div class="base-computador"></div>
+            </div>
+            <h3>Launcher para PC</h3>
+            <p>Entre na cidade pelo computador e aproveite a experiência completa de roleplay.</p>
+            <a class="botao botao-principal" href="download-pc.html">
+              Baixar para PC
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <small class="requisitos">Windows (.exe) • Em breve</small>
+          </article>
+
+          <article class="cartao-opcao">
+            <div class="visual-dispositivo" aria-hidden="true">
+              <div class="moldura-celular">
+                <img class="imagem-jogo-celular" src="assets/gameplay-celular.jpg" alt="">
+              </div>
+            </div>
+            <h3>Launcher Mobile</h3>
+            <p>Leve o Brazuca City com você e acompanhe sua história direto do celular.</p>
+            <a class="botao botao-principal" href="download-android.html">
+              Baixar para Android
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <small class="requisitos">Android (.apk) • Em breve</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rodape-site">
+      <span class="marca-rodape">BRAZUCA CITY RP</span>
+      <span>© 2026 Brazuca City RP. Todos os direitos reservados.</span>
+    </footer>
+  </main>
+</body>
+</html>

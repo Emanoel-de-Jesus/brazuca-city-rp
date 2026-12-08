@@ -16,6 +16,7 @@
       --texto-suave: #a4b0a7;
       --linha: rgba(215, 255, 218, .13);
       --cartao: rgba(10, 20, 14, .82);
+      --fonte-destaque: Arial, Helvetica, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -32,7 +33,13 @@
 
     a { color: inherit; text-decoration: none; }
 
-    .pagina-download {
+    .marca,
+    h1,
+    .botao-baixar {
+      font-family: var(--fonte-destaque);
+    }
+
+    .pagina-instalacao {
       position: relative;
       display: flex;
       min-height: 100vh;
@@ -71,7 +78,9 @@
       border-bottom: 1px solid var(--linha);
     }
 
-    .marca { font-size: 13px; font-weight: 850; letter-spacing: .13em; }
+    .marca { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .13em; }
+    .simbolo-marca { display: block; width: 60px; height: 60px; flex: none; overflow: hidden; border: 1px solid rgba(141, 255, 69, .6); border-radius: 10px; }
+    .imagem-marca { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
     .marca small { display: block; margin-top: 4px; color: var(--texto-suave); font-size: 9px; letter-spacing: .24em; }
 
     .voltar {
@@ -80,11 +89,33 @@
       font-weight: 700;
     }
 
+    .acoes-cabecalho {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .discord-cabecalho {
+      padding: 9px 12px;
+      border: 1px solid rgba(141, 255, 69, .42);
+      border-radius: 8px;
+      color: var(--verde-claro);
+      font-family: var(--fonte-destaque);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
     .conteudo {
-      width: min(900px, calc(100% - 40px));
+      display: grid;
+      width: min(1120px, calc(100% - 48px));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 48px;
       margin: auto;
       padding: 76px 0;
     }
+
+    .detalhes-instalacao { min-width: 0; }
 
     .etiqueta {
       margin: 0 0 16px;
@@ -98,7 +129,7 @@
     h1 {
       margin: 0;
       font-size: clamp(42px, 7vw, 72px);
-      letter-spacing: -.07em;
+      letter-spacing: -.015em;
       line-height: 1;
     }
 
@@ -110,6 +141,58 @@
       color: #c2ccc4;
       font-size: 15px;
       line-height: 1.8;
+    }
+
+    .visual-dispositivo {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      isolation: isolate;
+    }
+
+    .visual-dispositivo::before {
+      position: absolute;
+      z-index: -1;
+      width: 88%;
+      height: 80%;
+      border: 1px solid rgba(141, 255, 69, .12);
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(141, 255, 69, .09), transparent 70%);
+      content: "";
+    }
+
+    .moldura-celular {
+      position: relative;
+      width: 245px;
+      height: 465px;
+      padding: 10px;
+      border: 3px solid #687368;
+      border-radius: 40px;
+      background: #101612;
+      box-shadow: 0 24px 58px rgba(0, 0, 0, .52), 0 12px 28px rgba(141, 255, 69, .07);
+    }
+
+    .moldura-celular::before {
+      position: absolute;
+      z-index: 1;
+      top: 8px;
+      left: 50%;
+      width: 74px;
+      height: 13px;
+      border-radius: 12px;
+      background: #080b09;
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    .imagem-jogo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 27px;
+      object-fit: cover;
     }
 
     .cartao {
@@ -146,7 +229,7 @@
 
     .informacao dd { margin: 0; font-size: 15px; font-weight: 750; }
 
-    .botao-download {
+    .botao-baixar {
       display: inline-flex;
       min-height: 50px;
       align-items: center;
@@ -156,11 +239,11 @@
       background: var(--verde);
       color: #0a1608;
       font-size: 13px;
-      font-weight: 850;
+      font-weight: 700;
       transition: transform .2s ease, background .2s ease;
     }
 
-    .botao-download[href]:hover { transform: translateY(-2px); background: #a4ff6a; }
+    .botao-baixar[href]:hover { transform: translateY(-2px); background: #a4ff6a; }
 
     .botao-indisponivel {
       background: #28332a;
@@ -168,7 +251,7 @@
       cursor: not-allowed;
     }
 
-    .aviso-download {
+    .aviso-baixar {
       margin: 12px 0 0;
       color: var(--texto-suave);
       font-size: 11px;
@@ -190,6 +273,15 @@
       .conteudo { padding: 60px 0; }
     }
 
+    @media (max-width: 820px) {
+      .conteudo { grid-template-columns: 1fr; gap: 38px; max-width: 680px; }
+      .visual-dispositivo { margin: 0 auto; }
+    }
+
+    @media (max-width: 560px) {
+      .discord-cabecalho { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .video-fundo { display: none; }
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -197,40 +289,54 @@
   </style>
 </head>
 <body>
-  <main class="pagina-download">
+  <main class="pagina-instalacao">
     <video class="video-fundo" autoplay muted loop playsinline aria-hidden="true">
       <source src="assets/brazuca-city-android-fundo.mp4" type="video/mp4">
     </video>
     <div class="sobreposicao" aria-hidden="true"></div>
 
     <header class="cabecalho">
-      <a class="marca" href="index.html">BRAZUCA CITY<small>ROLEPLAY</small></a>
-      <a class="voltar" href="index.html#secao-downloads">← Voltar para os downloads</a>
+      <a class="marca" href="index.html">
+        <span class="simbolo-marca" aria-hidden="true"><img class="imagem-marca" src="assets/logo-brazuca-city.png" alt=""></span>
+        <span>BRAZUCA CITY<small>ROLEPLAY</small></span>
+      </a>
+      <div class="acoes-cabecalho">
+        <a class="voltar" href="downloads.html">← Voltar para os downloads</a>
+        <a class="discord-cabecalho" href="https://discord.gg/BGeFRJbnGn" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      </div>
     </header>
 
-    <section class="conteudo" aria-labelledby="titulo-download-android">
-      <p class="etiqueta">Launcher oficial · Android</p>
-      <h1 id="titulo-download-android">Brazuca City<br><span>no seu celular.</span></h1>
-      <p class="descricao">Leve o Brazuca City com você. Confira a versão e o tamanho do launcher antes de baixar e instalar no seu dispositivo Android.</p>
+    <section class="conteudo" aria-labelledby="titulo-android">
+      <div class="detalhes-instalacao">
+        <p class="etiqueta">Launcher oficial · Android</p>
+        <h1 id="titulo-android">Brazuca City<br><span>no seu celular.</span></h1>
+        <p class="descricao">Leve o Brazuca City com você. Confira a versão e o tamanho do launcher antes de baixar e instalar no seu dispositivo Android.</p>
 
-      <div class="cartao">
-        <dl class="informacoes">
-          <div class="informacao">
-            <dt>Versão</dt>
-            <dd id="versao-launcher">A definir</dd>
-          </div>
-          <div class="informacao">
-            <dt>Tamanho</dt>
-            <dd id="tamanho-launcher">A definir</dd>
-          </div>
-          <div class="informacao">
-            <dt>Sistema</dt>
-            <dd>Android</dd>
-          </div>
-        </dl>
+        <div class="cartao">
+          <dl class="informacoes">
+            <div class="informacao">
+              <dt>Versão</dt>
+              <dd id="versao-inicializador">Em breve</dd>
+            </div>
+            <div class="informacao">
+              <dt>Tamanho</dt>
+              <dd id="tamanho-inicializador">Em breve</dd>
+            </div>
+            <div class="informacao">
+              <dt>Sistema</dt>
+              <dd>Android</dd>
+            </div>
+          </dl>
 
-        <a class="botao-download botao-indisponivel" id="botao-download" aria-disabled="true">Download em breve</a>
-        <p class="aviso-download" id="aviso-download">O arquivo do launcher ainda não foi configurado.</p>
+          <a class="botao-baixar botao-indisponivel" id="botao-baixar" aria-disabled="true">Download em breve</a>
+          <p class="aviso-baixar" id="aviso-baixar">O launcher está chegando. Acompanhe o lançamento e as novidades no nosso <a href="https://discord.gg/BGeFRJbnGn" target="_blank" rel="noopener noreferrer" style="color: var(--verde-claro);">Discord</a>.</p>
+        </div>
+      </div>
+
+      <div class="visual-dispositivo" aria-hidden="true">
+        <div class="moldura-celular">
+          <img class="imagem-jogo" src="assets/gameplay-celular.jpg" alt="">
+        </div>
       </div>
     </section>
 
@@ -239,27 +345,27 @@
 
   <script>
     // Atualize estes dados quando o APK estiver pronto para download.
-    const configuracaoDoLauncher = {
-      versao: "A definir",
-      tamanho: "A definir",
-      enderecoDownload: ""
+    const configuracaoDoInicializador = {
+      versao: "Em breve",
+      tamanho: "Em breve",
+      enderecoParaBaixar: ""
     };
 
-    const elementoVersao = document.getElementById("versao-launcher");
-    const elementoTamanho = document.getElementById("tamanho-launcher");
-    const botaoDownload = document.getElementById("botao-download");
-    const avisoDownload = document.getElementById("aviso-download");
+    const elementoVersao = document.getElementById("versao-inicializador");
+    const elementoTamanho = document.getElementById("tamanho-inicializador");
+    const botaoBaixar = document.getElementById("botao-baixar");
+    const avisoBaixar = document.getElementById("aviso-baixar");
 
-    elementoVersao.textContent = configuracaoDoLauncher.versao;
-    elementoTamanho.textContent = configuracaoDoLauncher.tamanho;
+    elementoVersao.textContent = configuracaoDoInicializador.versao;
+    elementoTamanho.textContent = configuracaoDoInicializador.tamanho;
 
-    if (configuracaoDoLauncher.enderecoDownload) {
-      botaoDownload.href = configuracaoDoLauncher.enderecoDownload;
-      botaoDownload.classList.remove("botao-indisponivel");
-      botaoDownload.setAttribute("download", "");
-      botaoDownload.removeAttribute("aria-disabled");
-      botaoDownload.textContent = "Baixar launcher para Android";
-      avisoDownload.textContent = "Confira se o arquivo corresponde à versão informada antes de instalar.";
+    if (configuracaoDoInicializador.enderecoParaBaixar) {
+      botaoBaixar.href = configuracaoDoInicializador.enderecoParaBaixar;
+      botaoBaixar.classList.remove("botao-indisponivel");
+      botaoBaixar.setAttribute("download", "");
+      botaoBaixar.removeAttribute("aria-disabled");
+      botaoBaixar.textContent = "Baixar launcher para Android";
+      avisoBaixar.textContent = "Confira se o arquivo corresponde à versão informada antes de instalar.";
     }
   </script>
 </body>
